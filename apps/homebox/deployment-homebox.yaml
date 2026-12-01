@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: homebox
+  namespace: homebox
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: homebox
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: homebox
+    spec:
+      containers:
+      - env:
+        - name: HBOX_AUTH_API_KEY_PEPPER
+          valueFrom:
+            secretKeyRef:
+              key: api-key-pepper
+              name: homebox-auth
+        - name: HBOX_LOG_FORMAT
+          value: text
+        - name: HBOX_WEB_MAX_UPLOAD_SIZE
+          value: '10'
+        image: ghcr.io/sysadminsmedia/homebox:latest
+        imagePullPolicy: Always
+        name: homebox
+        ports:
+        - containerPort: 7745
+          protocol: TCP
+        resources:
+          limits:
+            memory: 512Mi
+          requests:
+            cpu: 50m
+            memory: 128Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /data
+          name: data
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: homebox-data

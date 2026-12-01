@@ -1,0 +1,9 @@
+# Valódi titkok soha ne kerüljenek a repóba
+*.secret.yaml
+secret.yaml
+secrets.yaml
+kubeconfig*
+*.kubeconfig
+.env
+*.pem
+*.key

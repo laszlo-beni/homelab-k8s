@@ -1,0 +1,3 @@
+NAME     STATUS   ROLES           AGE    VERSION   INTERNAL-IP      EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION      CONTAINER-RUNTIME
+k8s-cp   Ready    control-plane   116d   v1.35.7   192.168.21.240   <none>        Ubuntu 24.04.4 LTS   6.8.0-147-generic   containerd://2.3.3
+k8s-w1   Ready    worker          116d   v1.35.7   192.168.21.241   <none>        Ubuntu 24.04.4 LTS   6.8.0-147-generic   containerd://2.3.3

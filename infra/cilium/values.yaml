@@ -1,0 +1,13 @@
+cluster:
+  name: kubernetes
+enableIPv4Masquerade: true
+enableIPv6Masquerade: false
+ipam:
+  mode: kubernetes
+ipv4NativeRoutingCIDR: 10.244.0.0/16
+ipv6:
+  enabled: false
+operator:
+  replicas: 1
+routingMode: tunnel
+tunnelProtocol: vxlan
